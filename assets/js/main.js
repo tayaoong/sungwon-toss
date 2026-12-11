@@ -378,16 +378,43 @@
     new MutationObserver(sync).observe(sel, { childList: true, attributes: true, attributeFilter: ['disabled'] });
     btn.addEventListener('click', () => {
       if (sel.disabled) return;
+      if (document.querySelector('.sel-pop')) { closePop(); return; }
       const opts = [...sel.options].filter(o => allowEmpty || o.value !== '');
-      const title = (lab ? lab.textContent : sel.getAttribute('aria-label') || '골라주세요').trim();
-      const many = opts.length > 8;
-      const sh = openSheet(`<h3 class="sel-title">${title}</h3><div class="sel-list${many ? ' grid' : ''}">${opts.map((o, i) =>
-        `<button type="button" class="sel-opt${o.value === sel.value && (o.value || allowEmpty) ? ' on' : ''}" data-i="${o.index}"><span>${o.textContent}</span>${icon('check')}</button>`).join('')}</div>`);
-      sh.querySelectorAll('.sel-opt').forEach(b => b.addEventListener('click', () => {
+      const pop = document.createElement('div');
+      pop.className = 'sel-pop'; pop.setAttribute('role', 'listbox');
+      pop.innerHTML = opts.map(o => `<button type="button" role="option" class="sel-opt${o.value === sel.value && (o.value || allowEmpty) ? ' on' : ''}" data-i="${o.index}">${icon('check')}<span>${o.textContent}</span></button>`).join('');
+      document.body.append(pop);
+      // 아이폰 선택창처럼: 칸 위에 떠 있는 둥근 카드
+      const r = btn.getBoundingClientRect();
+      const w = Math.min(Math.max(r.width * 0.72, 220), 340);
+      const left = Math.min(r.left + r.width * 0.16, innerWidth - w - 12);
+      pop.style.width = w + 'px'; pop.style.left = Math.max(12, left) + 'px';
+      const h = Math.min(pop.scrollHeight, innerHeight * 0.5);
+      const below = innerHeight - r.top - 12, above = r.bottom - 12;
+      let top = r.top - 8;
+      if (h > below) top = Math.max(12, Math.min(r.bottom + 8, innerHeight - 12) - h);
+      pop.style.top = top + 'px'; pop.style.maxHeight = h + 'px';
+      const on = pop.querySelector('.on'); if (on) on.scrollIntoView({ block: 'center' });
+      requestAnimationFrame(() => pop.classList.add('show'));
+      btn.classList.add('open');
+      pop.querySelectorAll('.sel-opt').forEach(b => b.addEventListener('click', () => {
         sel.selectedIndex = +b.dataset.i;
         sel.dispatchEvent(new Event('change', { bubbles: true }));
-        closeSheet(); btn.focus({ preventScroll: true });
+        closePop();
       }));
+      function closePop() {
+        const p = document.querySelector('.sel-pop'); if (!p) return;
+        p.classList.remove('show'); btn.classList.remove('open');
+        setTimeout(() => p.remove(), 160);
+        document.removeEventListener('pointerdown', outside, true);
+        removeEventListener('scroll', closePop); removeEventListener('resize', closePop);
+      }
+      function outside(e) { if (!e.target.closest('.sel-pop') && e.target !== btn) closePop(); }
+      setTimeout(() => {
+        document.addEventListener('pointerdown', outside, true);
+        addEventListener('scroll', closePop, { passive: true, once: true }); addEventListener('resize', closePop, { once: true });
+      }, 0);
+      btn._closePop = closePop;
     });
   });
 
