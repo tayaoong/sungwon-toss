@@ -358,6 +358,39 @@
   };
   window.closeSheet = closeSheet;
 
+  /* ---------- 고르기 칸: 휴대폰 기본 선택창 대신 시트로 ---------- */
+  document.querySelectorAll('select.select').forEach(sel => {
+    const allowEmpty = sel.hasAttribute('data-empty-ok');
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = sel.className.replace(/\bselect\b/, 'select select-btn');
+    if (sel.getAttribute('aria-label')) btn.setAttribute('aria-label', sel.getAttribute('aria-label'));
+    sel.after(btn); sel.hidden = true; sel.tabIndex = -1;
+    const lab = sel.id && document.querySelector(`label[for="${sel.id}"]`);
+    if (lab) lab.addEventListener('click', e => { e.preventDefault(); btn.click(); });
+    const sync = () => {
+      const o = sel.options[sel.selectedIndex];
+      btn.textContent = o ? o.textContent : '';
+      btn.classList.toggle('is-empty', !sel.value && !allowEmpty);
+      btn.disabled = sel.disabled;
+    };
+    sync();
+    sel.addEventListener('change', sync);
+    new MutationObserver(sync).observe(sel, { childList: true, attributes: true, attributeFilter: ['disabled'] });
+    btn.addEventListener('click', () => {
+      if (sel.disabled) return;
+      const opts = [...sel.options].filter(o => allowEmpty || o.value !== '');
+      const title = (lab ? lab.textContent : sel.getAttribute('aria-label') || '골라주세요').trim();
+      const many = opts.length > 8;
+      const sh = openSheet(`<h3 class="sel-title">${title}</h3><div class="sel-list${many ? ' grid' : ''}">${opts.map((o, i) =>
+        `<button type="button" class="sel-opt${o.value === sel.value && (o.value || allowEmpty) ? ' on' : ''}" data-i="${o.index}"><span>${o.textContent}</span>${icon('check')}</button>`).join('')}</div>`);
+      sh.querySelectorAll('.sel-opt').forEach(b => b.addEventListener('click', () => {
+        sel.selectedIndex = +b.dataset.i;
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+        closeSheet(); btn.focus({ preventScroll: true });
+      }));
+    });
+  });
+
   /* ---------- 탭(세그먼트) ---------- */
   document.querySelectorAll('[data-tabs]').forEach(t => {
     const btns = t.querySelectorAll('[data-tab]');
