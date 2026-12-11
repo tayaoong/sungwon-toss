@@ -264,3 +264,14 @@
     align-content: center;
   }
 }
+
+/* 신뢰 띠를 첫 화면 사진 아래쪽에 걸쳐 띄우기 (위아래와 이어지게) */
+.hero.hero-band { background: var(--bg-soft); padding-bottom: 0; }
+.hero-band .trust { margin-top: -56px; position: relative; z-index: 3; }
+.hero-band .trust li { background: #fff; box-shadow: 0 14px 34px rgba(16, 40, 80, .10); border: 1px solid rgba(0, 0, 0, .04); }
+.hero-band .trust .ico { background: var(--blue-50, #e8f3ff); }
+.hero-band + .real-sec { padding-top: 72px; }
+@media (max-width: 899px) {
+  .hero-band .trust { margin-top: -36px; }
+  .hero-band .cta-band { padding-bottom: 72px; }
+}
