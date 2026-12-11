@@ -247,3 +247,20 @@
 /* 하는 일 타일 4개: 4번째(방충망)가 아래 두 칸을 채워요 */
 @media (min-width: 900px) { .svc-tile:nth-child(4):last-child { grid-column: 2 / span 2; } }
 @media (min-width: 480px) and (max-width: 899px) { .svc-tile:nth-child(4):last-child { grid-column: span 2; } }
+
+/* 첫 화면 배경 = 창문 사진 (밝은 배경 + 진한 글자) */
+.hero-band .end-band { grid-template-columns: 1fr; }
+.hero-band .cta-band {
+  background: linear-gradient(90deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.7) 34%, rgba(255,255,255,0) 62%), url("../img/hero-window-bg.jpg") right center / cover no-repeat, #eaf3fb;
+  color: var(--grey-900);
+}
+.hero-band .cta-band .title { color: var(--grey-900); }
+.hero-band .cta-band p { color: var(--grey-700); }
+.hero-band .cta-band .cta-ghost { background: rgba(255,255,255,.9); color: var(--grey-900); border: 1px solid var(--grey-200); }
+.hero-band .cta-band .cta-ghost:hover { background: #fff; }
+@media (max-width: 899px) {
+  .hero-band .cta-band {
+    background: linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.85) 45%, rgba(255,255,255,.1) 75%), url("../img/hero-window-bg-m.jpg") 72% bottom / auto 62% no-repeat, linear-gradient(180deg, #f4f8fc, #dcebf8);
+    align-content: start;
+  }
+}
