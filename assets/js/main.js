@@ -52,6 +52,7 @@
     { href: 'products.html', ic: 'grid', t: 'KCC 창호 제품', d: '발코니 이중창 · 일반 창호' },
     { href: 'process.html', ic: 'calendar', t: '시공 과정', d: '상담부터 A/S까지' },
     { href: 'screen.html', ic: 'bug', t: '방충망', d: '미세 · 롤 방충망' },
+    { href: 'parts.html', ic: 'tool', t: '부품 교체', d: '모헤어 · 자동핸들 · 로라' },
   ];
   const isSvc = services.some(s => s.href === here);
   const act = h => (h === here ? ' class="active"' : '');

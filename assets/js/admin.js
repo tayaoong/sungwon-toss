@@ -32,7 +32,7 @@
   const toast = msg => { const t = $('#toast'); t.innerHTML = ic('check') + esc(msg); t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2000); };
 
   /* ---------- 표시용 ---------- */
-  const WORK = { full: '전체 교체', part: '일부 교체', screen: '방충망', unsure: '상담 후 결정' };
+  const WORK = { full: '전체 교체', part: '일부 교체', screen: '방충망', parts: '부품 교체', unsure: '상담 후 결정' };
   const ST = window.STATUS;
   const fmtWhen = iso => {
     const d = new Date(iso), now = new Date();

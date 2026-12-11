@@ -8,10 +8,10 @@
 <link rel="icon" href="assets/brand/logo.png" type="image/png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=20261123153948">
-<link rel="stylesheet" href="assets/css/pages.css?v=20261123153948">
-<link rel="stylesheet" href="assets/css/brand.css?v=20261123153948">
-<link rel="stylesheet" href="assets/css/home.css?v=20261123153948">
+<link rel="stylesheet" href="assets/css/style.css?v=20261211145718">
+<link rel="stylesheet" href="assets/css/pages.css?v=20261211145718">
+<link rel="stylesheet" href="assets/css/brand.css?v=20261211145718">
+<link rel="stylesheet" href="assets/css/home.css?v=20261211145718">
 </head>
 <body class="contact-page">
 <main>
@@ -33,6 +33,7 @@
             <button type="button" class="tile" data-v="full"><span class="ico" data-icon="home"></span><b>샷시 전체 교체</b><span>집 안 창을 한 번에</span></button>
             <button type="button" class="tile" data-v="part"><span class="ico" data-icon="grid"></span><b>일부만 교체</b><span>거실 창 · 방 하나 등</span></button>
             <button type="button" class="tile" data-v="screen"><span class="ico" data-icon="bug"></span><b>방충망</b><span>교체 · 새로 달기</span></button>
+            <button type="button" class="tile" data-v="parts"><span class="ico" data-icon="tool"></span><b>부품 교체</b><span>모헤어 · 자동핸들 · 로라</span></button>
             <button type="button" class="tile" data-v="unsure"><span class="ico grey" data-icon="info"></span><b>잘 모르겠어요</b><span>실측 때 같이 봐요</span></button>
           </div>
         </div>
@@ -190,8 +191,8 @@
   </section>
 </main>
 
-<script src="assets/js/site-config.js?v=20261123153948"></script>
-<script src="assets/js/main.js?v=20261123153948"></script>
+<script src="assets/js/site-config.js?v=20261211145718"></script>
+<script src="assets/js/main.js?v=20261211145718"></script>
 <script>
 (function () {
   const form = document.getElementById('form');
@@ -333,7 +334,7 @@
   back.addEventListener('click', () => go(cur - 1, -1));
 
   function showDone(p) {
-    const W = { full: '전체 교체', part: '일부 교체', screen: '방충망', unsure: '상담 후 결정' };
+    const W = { full: '전체 교체', part: '일부 교체', screen: '방충망', parts: '부품 교체', unsure: '상담 후 결정' };
     document.getElementById('doneName').textContent = p.name;
     document.getElementById('doneSum').innerHTML = [
       ['공사', p.work.map(w => W[w]).join(', ')],

@@ -2,6 +2,7 @@
 (function () {
   const list = [
     { h: 'replace.html', img: 'real/c10.jpg', t: '샷시 교체', d: '철거부터 마감까지 한 번에', p: '전체 · 부분 교체' },
+    { h: 'parts.html', img: 'real/factory-spools.jpg', t: '부품 교체', d: '모헤어 · 자동핸들 · 로라', p: '부품만 새로 교체' },
     { h: 'products.html', img: 'real/c26.jpg', t: 'KCC 창호 제품', d: '발코니 이중창 · 일반 창호', p: '이중창 · 터닝도어' },
     { h: 'process.html', img: 'real/c30.jpg', t: '시공 과정', d: '상담부터 A/S까지', p: '실측 무료' },
     { h: 'screen.html', img: 'screen-black.jpg', t: '방충망', d: '미세 · 롤 · 현관문', p: '망만 새로 교체' },

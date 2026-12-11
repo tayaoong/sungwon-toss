@@ -449,3 +449,21 @@
 .sms-pc { font-size: 14.5px; line-height: 1.6; color: var(--grey-700); background: var(--grey-50); border-radius: 14px; padding: 14px 16px; }
 .sms-text { min-height: 210px; font-size: 14px; line-height: 1.6; white-space: pre-wrap; }
 .sms-tip { font-size: 14px; color: var(--grey-500); text-align: center; }
+
+/* 부품 교체 그림 (모헤어 · 자동핸들 · 로라) */
+.win.part .ring { fill: rgba(255,255,255,.92); stroke: var(--blue); stroke-width: 2.5; }
+.win.part .mh path { stroke: #6b7684; stroke-width: 3; stroke-dasharray: 2 3; }
+.win.part .mh-zoom rect { fill: #c9d3de; }
+.win.part .mh-zoom path { stroke: #4e5968; stroke-width: 1.6; stroke-linecap: round; }
+.win.part .hdl rect { fill: #c9d3de; }
+.win.part .hdl .lever { fill: #4e5968; }
+.win.part .hdl circle { fill: #fff; }
+.win.part .rail { stroke: #8b95a1; stroke-width: 4; stroke-linecap: round; }
+.win.part .rl rect { fill: #c9d3de; }
+.win.part .rl circle { fill: #4e5968; }
+.win.part .rl .hub { fill: #fff; }
+[data-panel].in .win.part .ring { animation: partPop .6s var(--ease-out); transform-origin: center; transform-box: fill-box; }
+@keyframes partPop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+
+/* 신청서 공사 종류 5개: 마지막 '잘 모르겠어요'는 한 줄 전체 */
+.tiles .tile:nth-child(5):last-child { grid-column: 1 / -1; }
