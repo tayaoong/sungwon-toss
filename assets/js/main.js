@@ -83,7 +83,7 @@
       </ul>
       <div class="header-cta">
         <a class="header-tel" href="tel:${tel}"><span>${icon('phone')}</span><b>${S.phone}</b></a>
-        <a class="btn btn-accent btn-sm" href="contact.html">무료 실측 신청</a>
+        <a class="btn btn-accent btn-sm" href="contact.html">실측 신청</a>
       </div>
       <button class="menu-btn" type="button" aria-label="메뉴 열기"><i></i></button>
     </div>`;
@@ -98,7 +98,7 @@
     <div class="group"><div class="group-title">샷시 교체</div>${services.map(s => mLink(s.href, s.t, k++)).join('')}</div>
     <div class="group">${mLink('cases.html', '시공 사례', k++)}${mLink('faq.html', '자주 묻는 질문', k++)}</div>
     <div class="m-cta">
-      <a class="btn btn-accent btn-lg" href="contact.html">무료 실측 신청</a>
+      <a class="btn btn-accent btn-lg" href="contact.html">실측 신청</a>
       <a class="btn btn-line btn-lg" href="tel:${tel}">${icon('phone')}${S.phone}</a>
     </div>`;
   header.after(mMenu);
@@ -136,7 +136,7 @@
           <div><h4>안내</h4><ul>
             <li><a href="about.html">회사소개</a></li><li><a href="cases.html">시공 사례</a></li>
             <li><a href="faq.html">자주 묻는 질문</a></li>
-            <li><a href="contact.html">무료 실측 신청</a></li></ul></div>
+            <li><a href="contact.html">실측 신청</a></li></ul></div>
         </div>
       </div>
       <div class="biz">
@@ -157,7 +157,7 @@
     <button class="to-top" type="button" aria-label="맨 위로">${icon('up')}</button>
     <a class="fab" href="${msgHref}">${msgIcon}${msgLabel}</a>
     <a class="fab call" href="tel:${tel}">${icon('phone')}${S.phone}</a>
-    ${here === 'contact.html' ? '' : `<a class="fab main" href="contact.html">${icon('calendar')}무료 실측 신청</a>`}`;
+    ${here === 'contact.html' ? '' : `<a class="fab main" href="contact.html">${icon('calendar')}실측 신청</a>`}`;
   document.body.append(fl);
   fl.querySelector('.to-top').addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
 
@@ -167,7 +167,7 @@
     mBar.innerHTML = `<div class="row">
       <a class="sq call" href="tel:${tel}">${icon('phone')}<span>전화</span></a>
       <a class="sq" href="${msgHref}">${hasKakao ? kakaoSvg : icon('chat')}<span>${hasKakao ? '카톡' : '문자'}</span></a>
-      <a class="btn btn-accent" href="contact.html">무료 실측 신청</a></div>`;
+      <a class="btn btn-accent" href="contact.html">실측 신청</a></div>`;
     document.body.append(mBar);
   }
 
