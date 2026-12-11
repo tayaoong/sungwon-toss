@@ -260,7 +260,7 @@
 .hero-band .cta-band .cta-ghost:hover { background: #fff; }
 @media (max-width: 899px) {
   .hero-band .cta-band {
-    background: linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.85) 45%, rgba(255,255,255,.1) 75%), url("../img/hero-window-bg-m.jpg") 72% bottom / auto 62% no-repeat, linear-gradient(180deg, #f4f8fc, #dcebf8);
-    align-content: start;
+    background: linear-gradient(180deg, rgba(255,255,255,.82) 0%, rgba(255,255,255,.62) 42%, rgba(255,255,255,.18) 78%), url("../img/hero-window-bg.jpg") 64% center / cover no-repeat, #eaf3fb;
+    align-content: center;
   }
 }
